@@ -30,6 +30,12 @@ footer{text-align:center;padding:16px;color:#9aa4bb;font-size:13px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @keyframes float{50%{transform:translateY(-8px)}}
 main{min-width:0}#dash{max-width:1200px}#dash .card{padding:32px}
+.chat{position:relative;overflow:hidden;padding:0!important;background:#0b141a}
+.top{display:flex;align-items:center;gap:12px;background:#1f2c34;padding:14px 18px}.top .av{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#ffd166,#ff5c8a,#7a5cff);display:grid;place-items:center;font-size:24px}.top b{display:block}.top small{color:#8fe3b0}.top h2{margin:0;font-size:17px}
+.chat .msgs{height:55vh;padding:14px;position:relative;z-index:1}.chat .msgs div{background:#1f2c34;border-radius:4px 16px 16px 16px;width:fit-content}.chat .msgs div.mine{background:#005c4b;color:#eef1f8;border-radius:16px 4px 16px 16px}.msgs time{display:block;font-size:10px;opacity:.6;text-align:right}
+.chat form{display:flex;gap:8px;padding:10px;background:#1f2c34;position:relative;z-index:1}.chat form input{border-radius:30px;margin:0}.chat form button{width:auto;margin:0;border-radius:30px;background:#25d366;padding:13px 22px}
+.hint{padding:8px 18px;margin:0;font-size:12px;text-align:center}
+nav button[data-tab=mychat]{background:#25d366;color:#04210f;border:0}
 </style></head><body>
 <div id="intro"><div style="animation:rise 1s both"><svg width="84" height="84" viewBox="0 0 64 64" role="img" aria-label="PandaNova logo"><circle cx="15" cy="17" r="10" fill="#7aa2ff"/><circle cx="49" cy="17" r="10" fill="#7aa2ff"/><ellipse cx="32" cy="35" rx="25" ry="22" fill="#fff"/><ellipse cx="22" cy="32" rx="6" ry="8" fill="#0b0f1a" transform="rotate(30 22 32)"/><ellipse cx="42" cy="32" rx="6" ry="8" fill="#0b0f1a" transform="rotate(-30 42 32)"/><ellipse cx="32" cy="44" rx="4" ry="3" fill="#0b0f1a"/></svg></div><div class="logo">PANDANOVA<br><small>TEAMCODE</small></div><i></i><small>Tap anywhere for sound</small></div>
 
@@ -56,13 +62,13 @@ main{min-width:0}#dash{max-width:1200px}#dash .card{padding:32px}
 <main>
 <div id="home" class="screen"><div class="card"><h1 id="hello"></h1><h2 id="wel">Welcome to the PandaNova TeamCode community. You have joined!</h2><p id="notice">New tasks will appear in the Tasks tab.</p></div><div class="card u" id="corner" style="text-align:center"><h2>Admin Corner</h2><button class="ghost" data-tab="mychat" style="animation:float 4s ease-in-out infinite"><svg width="130" height="130" viewBox="0 0 80 80" aria-hidden="true"><circle cx="20" cy="17" r="10" fill="#111"/><circle cx="52" cy="17" r="10" fill="#111"/><ellipse cx="36" cy="35" rx="25" ry="22" fill="#fff"/><ellipse cx="26" cy="32" rx="6" ry="8" fill="#111"/><ellipse cx="46" cy="32" rx="6" ry="8" fill="#111"/><circle cx="27" cy="31" r="2" fill="#fff"/><circle cx="45" cy="31" r="2" fill="#fff"/><path d="M30 45q6 6 12 0" stroke="#111" stroke-width="3" fill="none"/><g transform="rotate(-12 56 62)"><rect x="40" y="52" width="36" height="21" rx="3" fill="#37c871"/><text x="58" y="68" font-size="15" text-anchor="middle" fill="#063">₹</text></g><circle cx="41" cy="65" r="6" fill="#111"/></svg><br>Tap to contact Admin</button></div><div id="cards"></div><div class="card"><div class="big" id="total">-</div><p>members in the community</p></div><div class="card" id="info"></div></div>
 <div id="tasks" class="screen" hidden><div id="tlist"></div></div>
-<div id="mychat" class="screen" hidden><div class="card"><h2>Chat with Admin</h2><p>Help with tasks, earning and payments. Never pay a joining fee or share an OTP, PIN or bank password.</p><div class="msgs"><div>You are signed up. Wait for your new task, and message me any time.</div></div><div class="msgs" id="umsgs" aria-live="polite"></div><form data-to="user"><input maxlength="500" placeholder="Write a message" aria-label="Message"><button>Send</button></form></div></div>
+<div id="mychat" class="screen" hidden><div class="card chat"><div class="top"><span class="av">🐼</span><span><b>PandaNova Admin</b><small>Replies here</small></span></div><p class="hint">Help with tasks, earning and payments. Never pay a joining fee or share an OTP, PIN or bank password.</p><div class="msgs"><div>Hi! You are signed up. Wait for your new task, and message me any time. 💰</div><section id="umsgs" aria-live="polite"></section></div><form data-to="user"><input maxlength="500" placeholder="Message" aria-label="Message"><button>Send</button></form></div></div>
 <div id="edit" class="screen" hidden><div class="card"><h2>Welcome message</h2><input id="wtext" maxlength="120" placeholder="Welcome heading"><textarea id="ntext" rows="3" maxlength="500" placeholder="Announcement"></textarea><button id="wsave">Save message</button></div><div class="card"><h2>Add a new section</h2><input id="ctitle" maxlength="80" placeholder="Title"><textarea id="cbody" rows="3" maxlength="1000" placeholder="Text"></textarea><input id="clink" type="url" placeholder="Link (optional, https://)"><button id="cadd">Add to dashboard</button></div><div id="elist"></div></div>
 <div id="post" class="screen" hidden><div class="card"><h2>Send a task</h2><input id="ttitle" maxlength="80" placeholder="Task title"><textarea id="tbody" rows="4" maxlength="1000" placeholder="Details"></textarea><input id="tlink" type="url" placeholder="Link (optional, https://)"><select id="tto" aria-label="Send to"></select><button id="tsend">Send task</button></div><div id="alist"></div></div>
 <div id="settings" class="screen" hidden><div class="card"><h2>Profile</h2><input id="ename" maxlength="40" aria-label="Name"><input id="eage" type="number" aria-label="Age"><input id="ephone" type="tel" aria-label="Phone"><button id="saveBtn">Save changes</button></div>
 <div class="card"><h2>Preferences</h2><button class="ghost" id="sound"></button><button class="ghost" id="reset">Email me a password reset link</button></div>
 </div>
-<div id="members" class="screen" hidden><div class="card"><div class="big" id="count">0</div><p>members have signed up</p><button id="csv">Download list</button><p>Tap a member to chat.</p><ul id="list"></ul></div><div class="card" id="achat" hidden><h2 id="who"></h2><div class="msgs" id="amsgs" aria-live="polite"></div><form data-to="admin"><input maxlength="500" placeholder="Write a reply" aria-label="Reply"><button>Send</button></form></div></div>
+<div id="members" class="screen" hidden><div class="card"><div class="big" id="count">0</div><p>members have signed up</p><button id="csv">Download list</button><p>Tap a member to chat.</p><ul id="list"></ul></div><div class="card chat" id="achat" hidden><div class="top"><span class="av">👤</span><h2 id="who"></h2></div><div class="msgs" id="amsgs" aria-live="polite"></div><form data-to="admin"><input maxlength="500" placeholder="Write a reply" aria-label="Reply"><button>Send</button></form></div></div>
 </main></div>
 <div id="msg" role="status"></div>
 <footer id="brand" aria-label="PandaNova">&nbsp;</footer>
@@ -108,7 +114,7 @@ try{
   const ref=()=>F.doc(db,'users',auth.currentUser.uid);
   const run=async fn=>{if(busy)return;busy=true;say('Please wait...');try{say('');await fn()}catch(e){fail(e)}busy=false};
   const msgs=id=>F.collection(db,'chats',id,'messages');
-  const watch=(id,box,mine)=>F.onSnapshot(F.query(msgs(id),F.orderBy('at')),q=>{$(box).replaceChildren(...q.docs.map(d=>{const m=d.data(),e=document.createElement('div');e.textContent=m.text;if(m.from===mine)e.className='mine';return e}));$(box).scrollTop=1e9},fail);
+  const watch=(id,box,mine)=>F.onSnapshot(F.query(msgs(id),F.orderBy('at')),q=>{$(box).replaceChildren(...q.docs.map(d=>{const m=d.data(),e=document.createElement('div');e.textContent=m.text;if(m.from===mine)e.className='mine';const t=document.createElement('time');t.textContent=m.at?.toDate?.().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})||'';e.append(t);return e}));const p=$(box).closest('.msgs');p.scrollTop=1e9},fail);
   function openChat(r){peer=r.id;stopA?.();$('achat').hidden=false;$('who').textContent=r.name;stopA=watch(r.id,'amsgs','admin');$('achat').scrollIntoView({behavior:'smooth'})}
   document.querySelectorAll('form[data-to]').forEach(f=>f.onsubmit=async e=>{e.preventDefault();
     const box=f.querySelector('input'), text=box.value.trim(), from=f.dataset.to, id=from==='admin'?peer:auth.currentUser.uid;
@@ -127,7 +133,7 @@ try{
     const u=auth.currentUser;subs.forEach(f=>f());subs=[];stopA?.();stopA=null;peer=null;rows=[];
     $('achat').hidden=true;$('list').replaceChildren();$('umsgs').replaceChildren();
     if(!u){show('auth');return}
-    if(!u.emailVerified){$('vmail').textContent=u.email;show('verify');return}
+    
     const snap=await F.getDoc(ref());me=snap.exists()?snap.data():null;
     if(!me?.phone){show('auth');$('creds').hidden=true;$('details').hidden=false;$('have').hidden=true;if(me){$('name').value=me.name||'';$('age').value=me.age||''}showQ(0);return}
     const admin=await hash(u.email)===OWNER;
@@ -163,7 +169,7 @@ try{
   $('submit').onclick=()=>run(async()=>{const e=$('email').value.trim(),p=$('pass').value;
     if(!e||p.length<6)return say('Email aur 6+ akshar ka password likho.');
     if(login)await B.signInWithEmailAndPassword(auth,e,p);
-    else{const c=await B.createUserWithEmailAndPassword(auth,e,p);await saveDraft();await B.sendEmailVerification(c.user)}
+    else{const c=await B.createUserWithEmailAndPassword(auth,e,p);await saveDraft()}
     await route()});
   $('forgot').onclick=()=>run(async()=>{await B.sendPasswordResetEmail(auth,$('email').value.trim());say('Reset link email par bhej diya.')});
   $('verified').onclick=()=>run(async()=>{await auth.currentUser.reload();if(!auth.currentUser.emailVerified)return say('Abhi verify nahi hua. Email mein link kholo.');await auth.currentUser.getIdToken(true);await route()});
