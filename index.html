@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PandaNova</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;font-family:Inter,system-ui,sans-serif;background:radial-gradient(ellipse at 50% -10%,#1d2a4a,#07090f 65%) fixed #07090f;color:#eef1f8}
+h1,h2,.logo,.big{font-family:Sora,system-ui,sans-serif}p,small{color:#9aa4bb;line-height:1.6}
+.logo{font-weight:300;letter-spacing:.3em}
+.card{background:#ffffff0a;border:1px solid #ffffff1a;border-radius:18px;padding:24px;margin-bottom:16px}
+.screen{animation:rise .6s cubic-bezier(.2,.8,.2,1)}@keyframes rise{from{opacity:0;transform:translateY(24px);filter:blur(10px)}}
+.narrow{max-width:420px;margin:auto;padding:48px 18px;text-align:center}
+textarea{width:100%;font:inherit;border-radius:12px;padding:13px;background:#0b0f1a;border:1px solid #ffffff26;color:#fff}
+input,select,button{width:100%;font:inherit;border-radius:12px;padding:13px;margin:6px 0}
+input,select{background:#0b0f1a;border:1px solid #ffffff26;color:#fff}input:focus,select:focus{outline:2px solid #7aa2ff}
+button{border:0;background:#fff;color:#0b0f1a;font-weight:600;cursor:pointer;transition:transform .2s}button:hover{transform:translateY(-2px)}button:disabled{opacity:.5}
+.ghost{background:transparent;color:#eef1f8;border:1px solid #ffffff30}
+#msg{position:fixed;left:50%;bottom:44px;transform:translateX(-50%);background:#1b2440;border:1px solid #7aa2ff66;border-radius:12px;padding:12px 18px;width:min(92vw,420px);text-align:center;z-index:5}#msg:empty{display:none}
+#dash{max-width:1000px;margin:auto;padding:20px;display:grid;grid-template-columns:200px 1fr;gap:20px}
+nav button{text-align:left}nav button.on{background:#7aa2ff}
+.big{font-size:52px;font-weight:800}
+li{padding:10px 0;border-bottom:1px solid #ffffff1a;overflow-wrap:anywhere}ul{padding:0;list-style:none}
+.msgs{height:280px;overflow-y:auto;padding:4px}.msgs div{max-width:80%;width:fit-content;background:#ffffff18;border-radius:14px;padding:9px 14px;margin:6px 0;overflow-wrap:anywhere;white-space:pre-wrap}.msgs div.mine{margin-left:auto;background:#7aa2ff;color:#0b0f1a}#list li{cursor:pointer}
+footer{text-align:center;padding:16px;color:#9aa4bb;font-size:13px}
+@media(max-width:700px){#dash{grid-template-columns:1fr}}
+#intro{position:fixed;inset:0;z-index:9;background:#05070c;display:grid;place-content:center;text-align:center;transition:opacity 1s;overflow:hidden}
+#intro .logo{font-size:min(10vw,74px);animation:reveal 2.4s .6s both}@keyframes reveal{from{opacity:0;letter-spacing:1em;filter:blur(18px)}}
+#intro i{height:1px;width:220px;margin:auto;background:linear-gradient(90deg,transparent,#7aa2ff,transparent);animation:wipe 1.4s 2s both}@keyframes wipe{from{transform:scaleX(0)}}
+#intro:before{content:"";position:absolute;inset:-50%;background:radial-gradient(circle,#7aa2ff44,transparent 35%);animation:glow 3.5s both}@keyframes glow{from{transform:scale(0);opacity:0}50%{opacity:1}}
+#intro small{position:absolute;bottom:40px;left:0;right:0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@keyframes float{50%{transform:translateY(-8px)}}
+main{min-width:0}#dash{max-width:1200px}#dash .card{padding:32px}
+</style></head><body>
+<div id="intro"><div style="animation:rise 1s both"><svg width="84" height="84" viewBox="0 0 64 64" role="img" aria-label="PandaNova logo"><circle cx="15" cy="17" r="10" fill="#7aa2ff"/><circle cx="49" cy="17" r="10" fill="#7aa2ff"/><ellipse cx="32" cy="35" rx="25" ry="22" fill="#fff"/><ellipse cx="22" cy="32" rx="6" ry="8" fill="#0b0f1a" transform="rotate(30 22 32)"/><ellipse cx="42" cy="32" rx="6" ry="8" fill="#0b0f1a" transform="rotate(-30 42 32)"/><ellipse cx="32" cy="44" rx="4" ry="3" fill="#0b0f1a"/></svg></div><div class="logo">PANDANOVA<br><small>TEAMCODE</small></div><i></i><small>Tap anywhere for sound</small></div>
+
+<section id="auth" class="screen narrow">
+<svg width="84" height="84" viewBox="0 0 64 64" role="img" aria-label="PandaNova logo"><circle cx="15" cy="17" r="10" fill="#7aa2ff"/><circle cx="49" cy="17" r="10" fill="#7aa2ff"/><ellipse cx="32" cy="35" rx="25" ry="22" fill="#fff"/><ellipse cx="22" cy="32" rx="6" ry="8" fill="#0b0f1a" transform="rotate(30 22 32)"/><ellipse cx="42" cy="32" rx="6" ry="8" fill="#0b0f1a" transform="rotate(-30 42 32)"/><ellipse cx="32" cy="44" rx="4" ry="3" fill="#0b0f1a"/></svg><h1 class="logo">PANDANOVA<br><small>TEAMCODE</small></h1>
+<div class="card">
+<div id="details"><div class="q screen"><h2>What is your name?</h2><input id="name" placeholder="Full name" maxlength="40"></div><div class="q screen" hidden><h2>What is your age?</h2><input id="age" type="number" placeholder="18+"></div><div class="q screen" hidden><h2>What is your phone number?</h2><input id="phone" type="tel" inputmode="numeric" maxlength="15" placeholder="+91 XXXXXXXXXX"></div><button id="toEmail">Continue</button><button class="ghost" id="have">I already have an account</button></div>
+<div id="creds" hidden><h2 id="credTitle">What is your email?</h2>
+<input id="email" type="email" placeholder="Email" autocomplete="email">
+<input id="pass" type="password" placeholder="Password (6+ characters)">
+<button id="submit">Create account</button>
+<button class="ghost" id="google">Continue with Google</button>
+<button class="ghost" id="forgot" hidden>Forgot password</button>
+<button class="ghost" id="back">I already have an account</button></div>
+</div>
+<p id="type" aria-label="Sign in for the best experience">&nbsp;</p><small>Your details are saved to run your PandaNova account.</small>
+</section>
+
+<section id="verify" class="screen narrow" hidden><div class="card"><h2>Verify your email</h2><p>We sent a link to <b id="vmail"></b>. Open it, then come back here. Check Spam too.</p>
+<button id="verified">I have verified</button><button class="ghost" id="resend">Send again</button><button class="ghost out">Sign out</button></div></section>
+
+<div id="dash" hidden>
+<nav><p class="logo">PANDANOVA<br><small>TEAMCODE</small></p><button class="ghost on" data-tab="home">Dashboard</button><button class="ghost u" data-tab="tasks">Tasks</button><button class="ghost u" data-tab="mychat">Chat with Admin</button><button class="ghost" data-tab="members" id="mtab" hidden>Members</button><button class="ghost" data-tab="post" id="ptab" hidden>Send Task</button><button class="ghost" data-tab="edit" id="etab" hidden>Edit Site</button><button class="ghost" data-tab="settings">Settings</button><button class="ghost out">Sign out</button></nav>
+<main>
+<div id="home" class="screen"><div class="card"><h1 id="hello"></h1><h2 id="wel">Welcome to the PandaNova TeamCode community. You have joined!</h2><p id="notice">New tasks will appear in the Tasks tab.</p></div><div class="card u" id="corner" style="text-align:center"><h2>Admin Corner</h2><button class="ghost" data-tab="mychat" style="animation:float 4s ease-in-out infinite"><svg width="130" height="130" viewBox="0 0 80 80" aria-hidden="true"><circle cx="20" cy="17" r="10" fill="#111"/><circle cx="52" cy="17" r="10" fill="#111"/><ellipse cx="36" cy="35" rx="25" ry="22" fill="#fff"/><ellipse cx="26" cy="32" rx="6" ry="8" fill="#111"/><ellipse cx="46" cy="32" rx="6" ry="8" fill="#111"/><circle cx="27" cy="31" r="2" fill="#fff"/><circle cx="45" cy="31" r="2" fill="#fff"/><path d="M30 45q6 6 12 0" stroke="#111" stroke-width="3" fill="none"/><g transform="rotate(-12 56 62)"><rect x="40" y="52" width="36" height="21" rx="3" fill="#37c871"/><text x="58" y="68" font-size="15" text-anchor="middle" fill="#063">₹</text></g><circle cx="41" cy="65" r="6" fill="#111"/></svg><br>Tap to contact Admin</button></div><div id="cards"></div><div class="card"><div class="big" id="total">-</div><p>members in the community</p></div><div class="card" id="info"></div></div>
+<div id="tasks" class="screen" hidden><div id="tlist"></div></div>
+<div id="mychat" class="screen" hidden><div class="card"><h2>Chat with Admin</h2><p>Help with tasks, earning and payments. Never pay a joining fee or share an OTP, PIN or bank password.</p><div class="msgs"><div>You are signed up. Wait for your new task, and message me any time.</div></div><div class="msgs" id="umsgs" aria-live="polite"></div><form data-to="user"><input maxlength="500" placeholder="Write a message" aria-label="Message"><button>Send</button></form></div></div>
+<div id="edit" class="screen" hidden><div class="card"><h2>Welcome message</h2><input id="wtext" maxlength="120" placeholder="Welcome heading"><textarea id="ntext" rows="3" maxlength="500" placeholder="Announcement"></textarea><button id="wsave">Save message</button></div><div class="card"><h2>Add a new section</h2><input id="ctitle" maxlength="80" placeholder="Title"><textarea id="cbody" rows="3" maxlength="1000" placeholder="Text"></textarea><input id="clink" type="url" placeholder="Link (optional, https://)"><button id="cadd">Add to dashboard</button></div><div id="elist"></div></div>
+<div id="post" class="screen" hidden><div class="card"><h2>Send a task</h2><input id="ttitle" maxlength="80" placeholder="Task title"><textarea id="tbody" rows="4" maxlength="1000" placeholder="Details"></textarea><input id="tlink" type="url" placeholder="Link (optional, https://)"><select id="tto" aria-label="Send to"></select><button id="tsend">Send task</button></div><div id="alist"></div></div>
+<div id="settings" class="screen" hidden><div class="card"><h2>Profile</h2><input id="ename" maxlength="40" aria-label="Name"><input id="eage" type="number" aria-label="Age"><input id="ephone" type="tel" aria-label="Phone"><button id="saveBtn">Save changes</button></div>
+<div class="card"><h2>Preferences</h2><button class="ghost" id="sound"></button><button class="ghost" id="reset">Email me a password reset link</button></div>
+</div>
+<div id="members" class="screen" hidden><div class="card"><div class="big" id="count">0</div><p>members have signed up</p><button id="csv">Download list</button><p>Tap a member to chat.</p><ul id="list"></ul></div><div class="card" id="achat" hidden><h2 id="who"></h2><div class="msgs" id="amsgs" aria-live="polite"></div><form data-to="admin"><input maxlength="500" placeholder="Write a reply" aria-label="Reply"><button>Send</button></form></div></div>
+</main></div>
+<div id="msg" role="status"></div>
+<footer id="brand" aria-label="PandaNova">&nbsp;</footer>
+
+<script>
+const $=id=>document.getElementById(id), say=t=>$('msg').textContent=t;
+let ac, played=false, sound=true;
+try{sound=localStorage.getItem('pn_sound')!=='off'}catch(e){}
+function tone(f,d,at=0,v=.06){if(!sound||!ac)return;const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.3);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}
+function music(){if(played||!sound)return;try{ac=ac||new AudioContext();ac.resume().then(()=>{if(played)return;played=true;tone(65,4,0,.2);[523,659,784,1047,784,1047,1319,1568].forEach((f,i)=>tone(f,.45,.2+i*.18,.09));[988,1319,988,1319].forEach((f,i)=>tone(f,.5,1.9+i*.16,.07));[262,330,392,523].forEach(f=>tone(f,2.6,2.6,.07))})}catch(e){}}
+music();addEventListener('pointerdown',music);addEventListener('keydown',music);
+setTimeout(()=>{$('intro').style.opacity=0;setTimeout(()=>$('intro').remove(),1000)},4200);
+
+let login=false, q=0;
+const qs=document.querySelectorAll('.q');
+function showQ(n){q=n;qs.forEach((e,i)=>e.hidden=i!==n)}
+const digits=v=>{let d=v.replace(/\D/g,'');if(d.length===12&&d.startsWith('91'))d=d.slice(2);return/^[6-9]\d{9}$/.test(d)?'+91'+d:''};
+const checks=[p=>$(p+'name').value.trim().length>=2||'Apna poora naam likho.',p=>(+$(p+'age').value>=18&&+$(p+'age').value<=100)||'Umar 18 ya usse zyada honi chahiye.',p=>!!digits($(p+'phone').value)||'10 digit ka sahi Indian number likho.'];
+function profile(p){for(const c of checks){const ok=c(p);if(ok!==true){say(ok);return null}}say('');return{name:$(p+'name').value.trim(),age:+$(p+'age').value,phone:digits($(p+'phone').value)}}
+function nextQ(){const ok=checks[q]('');if(ok!==true){say(ok);return false}say('');tone(880,.3);if(q<2){showQ(q+1);return false}return true}
+function creds(isLogin){login=isLogin;say('');$('details').hidden=true;$('creds').hidden=false;$('credTitle').textContent=isLogin?'Sign in':'What is your email?';$('submit').textContent=isLogin?'Sign in':'Create account';$('forgot').hidden=!isLogin;$('back').textContent=isLogin?'Create a new account':'Back'}
+$('have').onclick=()=>creds(true);
+$('back').onclick=()=>{say('');$('creds').hidden=true;$('details').hidden=false;showQ(0)};
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{for(const id of ['home','tasks','mychat','settings','members','post','edit'])$(id).hidden=id!==b.dataset.tab;document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('on',x===b));say('')});
+const line='Sign in for the best experience';let k=0;
+setTimeout(function typing(){$('type').textContent=line.slice(0,++k)+'|';if(k<line.length)setTimeout(typing,70);else $('type').textContent=line},4600);
+let n=0;setTimeout(function brand(){$('brand').textContent='PandaNova'.slice(0,++n);if(n<9)setTimeout(brand,140)},4600);
+const label=()=>$('sound').textContent='Sound: '+(sound?'On':'Off');label();
+$('sound').onclick=()=>{sound=!sound;try{localStorage.setItem('pn_sound',sound?'on':'off')}catch(e){}label();tone(660,.6)};
+</script>
+
+<script type="module">
+const config={apiKey:"AIzaSyDEF-PnrLWNHIT90SZgR0CcbEqBbmwZMp4",authDomain:"novapanda-780c0.firebaseapp.com",projectId:"novapanda-780c0",appId:"1:627206322712:web:56da3e5acfcde90b7b616d"};
+const OWNER="b6280a0de8cd61d129bab46fa8e6c4a91577edb08450d9d89d27c2062eaded82";
+const hash=async t=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t))),x=>x.toString(16).padStart(2,'0')).join('');
+const errors={'auth/email-already-in-use':'Is email se account pehle se hai. "I already have an account" se sign in karo.','auth/invalid-credential':'Email ya password galat hai.','auth/invalid-email':'Sahi email likho.','auth/weak-password':'Password kam se kam 6 akshar ka rakho.','auth/operation-not-allowed':'Firebase mein yeh sign in method enable karo.','auth/unauthorized-domain':'Firebase Authorized domains mein site add karo.','auth/requires-recent-login':'Sign out karke dobara sign in karo, phir try karo.','permission-denied':'Firebase Rules update karke Publish karo.'};
+const fail=e=>say(errors[e.code]||'Error: '+(e.code||e.message));
+let busy=false, me=null, stop, stopU, stopA, peer=null, rows=[];
+const show=id=>{for(const s of ['auth','verify','dash'])$(s).hidden=s!==id};
+try{
+  const [A,B,F]=await Promise.all(['app','auth','firestore'].map(n=>import('https://www.gstatic.com/firebasejs/12.0.0/firebase-'+n+'.js')));
+  const app=A.initializeApp(config), auth=B.getAuth(app), db=F.getFirestore(app);
+  const ref=()=>F.doc(db,'users',auth.currentUser.uid);
+  const run=async fn=>{if(busy)return;busy=true;say('Please wait...');try{say('');await fn()}catch(e){fail(e)}busy=false};
+  const msgs=id=>F.collection(db,'chats',id,'messages');
+  const watch=(id,box,mine)=>F.onSnapshot(F.query(msgs(id),F.orderBy('at')),q=>{$(box).replaceChildren(...q.docs.map(d=>{const m=d.data(),e=document.createElement('div');e.textContent=m.text;if(m.from===mine)e.className='mine';return e}));$(box).scrollTop=1e9},fail);
+  function openChat(r){peer=r.id;stopA?.();$('achat').hidden=false;$('who').textContent=r.name;stopA=watch(r.id,'amsgs','admin');$('achat').scrollIntoView({behavior:'smooth'})}
+  document.querySelectorAll('form[data-to]').forEach(f=>f.onsubmit=async e=>{e.preventDefault();
+    const box=f.querySelector('input'), text=box.value.trim(), from=f.dataset.to, id=from==='admin'?peer:auth.currentUser.uid;
+    if(!text||!id)return;box.value='';say('');
+    try{await F.addDoc(msgs(id),{text,from,at:F.serverTimestamp()});
+      if(from==='user')await F.setDoc(ref(),{email:auth.currentUser.email,last:text.slice(0,60),lastAt:Date.now()},{merge:true});
+    }catch(x){box.value=text;fail(x)}});
+  const card=(box,t,admin,col='tasks')=>{const c=document.createElement('div');c.className='card';const add=(tag,v)=>{const e=document.createElement(tag);e.textContent=v;c.append(e);return e};
+    add('h2',t.title);add('p',t.body).style.whiteSpace='pre-wrap';
+    if(/^https:\/\//.test(t.link||'')){const a=add('a','Open link');a.href=t.link;a.target='_blank';a.rel='noopener';a.style.color='#7aa2ff'}
+    if(admin){if(col==='tasks')add('p','Sent to: '+(t.to==='all'?'Everyone':rows.find(r=>r.id===t.to)?.name||'Member'));add('button','Delete').onclick=()=>F.deleteDoc(F.doc(db,col,t.id)).catch(fail)}
+    $(box).append(c)};
+  const tasks=(q,box,admin,col,quiet)=>F.onSnapshot(q,s=>{$(box).replaceChildren();const l=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>b.at-a.at);l.forEach(t=>card(box,t,admin,col));if(!l.length&&!admin&&!quiet)card(box,{title:'No task yet',body:'You are signed up. Your new task will appear here.'})},fail);
+  let subs=[];
+  async function route(){
+    const u=auth.currentUser;subs.forEach(f=>f());subs=[];stopA?.();stopA=null;peer=null;rows=[];
+    $('achat').hidden=true;$('list').replaceChildren();$('umsgs').replaceChildren();
+    if(!u){show('auth');return}
+    if(!u.emailVerified){$('vmail').textContent=u.email;show('verify');return}
+    const snap=await F.getDoc(ref());me=snap.exists()?snap.data():null;
+    if(!me?.phone){show('auth');$('creds').hidden=true;$('details').hidden=false;$('have').hidden=true;if(me){$('name').value=me.name||'';$('age').value=me.age||''}showQ(0);return}
+    const admin=await hash(u.email)===OWNER;
+    show('dash');document.querySelector('[data-tab=home]').click();
+    document.querySelectorAll('.u').forEach(e=>e.hidden=admin);$('mtab').hidden=$('ptab').hidden=$('etab').hidden=!admin;
+    subs.push(F.onSnapshot(F.doc(db,'site','main'),x=>{const d=x.data?.()||{};if(d.welcome)$('wel').textContent=d.welcome;if(d.notice)$('notice').textContent=d.notice;if(admin){$('wtext').value=d.welcome||'';$('ntext').value=d.notice||''}},fail),tasks(F.collection(db,'cards'),admin?'elist':'cards',admin,'cards',true));
+    $('hello').textContent='Welcome, '+me.name;
+    $('info').textContent=`${me.email} | Age ${me.age} | ${me.phone}`;
+    $('ename').value=me.name;$('eage').value=me.age;$('ephone').value=me.phone;
+    if(!admin)await F.setDoc(F.doc(db,'members',u.uid),{ok:true});
+    $('total').textContent=(await F.getCountFromServer(F.collection(db,'members'))).data().count;
+    if(!admin){subs.push(watch(u.uid,'umsgs','user'),tasks(F.query(F.collection(db,'tasks'),F.where('to','in',['all',u.uid])),'tlist'));return}
+    subs.push(F.onSnapshot(F.collection(db,'users'),s=>{
+      rows=s.docs.map(d=>({...d.data(),id:d.id})).filter(r=>r.id!==u.uid).sort((a,b)=>(b.lastAt||0)-(a.lastAt||0));
+      $('count').textContent=rows.length;const pick=$('tto').value||'all';
+      $('tto').replaceChildren(new Option('Everyone','all'),...rows.map(r=>new Option(r.name+' ('+r.email+')',r.id)));$('tto').value=pick;
+      $('list').replaceChildren(...rows.map(r=>{const li=document.createElement('li');li.textContent=`${r.name}, ${r.age||'-'}, ${r.phone||'-'} (${r.email})${r.last?' | 💬 '+r.last:''}`;li.tabIndex=0;if(r.phone){const w=document.createElement('a');w.href='https://wa.me/'+r.phone.slice(1);w.target='_blank';w.rel='noopener';w.textContent=' WhatsApp';w.style.color='#37c871';w.onclick=e=>e.stopPropagation();li.append(w)}li.onclick=()=>openChat(r);li.onkeydown=e=>{if(e.key==='Enter')openChat(r)};return li}))},fail),
+      tasks(F.collection(db,'tasks'),'alist',true));
+  }
+  const saveDraft=async()=>{if($('name').value.trim().length<2)return;const d=profile('');if(!d)return;const old=await F.getDoc(ref());if(old.data()?.phone)return;await F.setDoc(ref(),{...d,email:auth.currentUser.email,joined:F.serverTimestamp()},{merge:true})};
+  $('toEmail').onclick=()=>{if(!nextQ())return;if(!profile(''))return;auth.currentUser?run(async()=>{await saveDraft();await route()}):creds(false)};
+  $('wsave').onclick=()=>run(async()=>{await F.setDoc(F.doc(db,'site','main'),{welcome:$('wtext').value.trim(),notice:$('ntext').value.trim()});say('Saved.')});
+  $('cadd').onclick=()=>{const title=$('ctitle').value.trim(),body=$('cbody').value.trim(),link=$('clink').value.trim();
+    if(!title||!body)return say('Title aur text likho.');if(link&&!link.startsWith('https://'))return say('Link https:// se shuru karo.');
+    run(async()=>{await F.addDoc(F.collection(db,'cards'),{title,body,link,at:Date.now()});$('ctitle').value=$('cbody').value=$('clink').value='';say('Added.')})};
+  $('tsend').onclick=()=>{const title=$('ttitle').value.trim(),body=$('tbody').value.trim(),link=$('tlink').value.trim();
+    if(!title||!body)return say('Task ka title aur details likho.');
+    if(link&&!link.startsWith('https://'))return say('Link https:// se shuru karo.');
+    run(async()=>{await F.addDoc(F.collection(db,'tasks'),{title,body,link,to:$('tto').value,at:Date.now()});$('ttitle').value=$('tbody').value=$('tlink').value='';say('Task bhej diya.')})};
+  B.onAuthStateChanged(auth,()=>{if(!busy)route().catch(fail)});
+  const google=()=>run(async()=>{await B.signInWithPopup(auth,new B.GoogleAuthProvider());await saveDraft();await route()});
+  $('google').onclick=google;
+  $('submit').onclick=()=>run(async()=>{const e=$('email').value.trim(),p=$('pass').value;
+    if(!e||p.length<6)return say('Email aur 6+ akshar ka password likho.');
+    if(login)await B.signInWithEmailAndPassword(auth,e,p);
+    else{const c=await B.createUserWithEmailAndPassword(auth,e,p);await saveDraft();await B.sendEmailVerification(c.user)}
+    await route()});
+  $('forgot').onclick=()=>run(async()=>{await B.sendPasswordResetEmail(auth,$('email').value.trim());say('Reset link email par bhej diya.')});
+  $('verified').onclick=()=>run(async()=>{await auth.currentUser.reload();if(!auth.currentUser.emailVerified)return say('Abhi verify nahi hua. Email mein link kholo.');await auth.currentUser.getIdToken(true);await route()});
+  $('resend').onclick=()=>run(async()=>{await B.sendEmailVerification(auth.currentUser);say('Email dobara bhej diya.')});
+  document.querySelectorAll('.out').forEach(b=>b.onclick=()=>run(async()=>{await B.signOut(auth);location.reload()}));
+  $('saveBtn').onclick=()=>{const d=profile('e');if(d)run(async()=>{await F.setDoc(ref(),{...d,email:auth.currentUser.email},{merge:true});await route();say('Saved.')})};
+  $('reset').onclick=()=>run(async()=>{await B.sendPasswordResetEmail(auth,auth.currentUser.email);say('Reset link bhej diya.')});
+  $('csv').onclick=()=>{const q=v=>'"'+String(v??'').replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([['Name,Age,Phone,Email',...rows.map(r=>[r.name,r.age,r.phone,r.email].map(q).join(','))].join('\n')],{type:'text/csv'}));a.download='members.csv';a.click()};
+}catch(e){const m=location.protocol==='https:'?'Connection nahi hua. Refresh karo.':'Account sirf live website par banega, preview ya downloaded file mein nahi.';say(m);for(const id of ['submit','google','forgot'])$(id).onclick=()=>say(m)}
+</script></body></html>
